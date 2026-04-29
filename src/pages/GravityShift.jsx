@@ -13,6 +13,16 @@ export default function GravityShift() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    
+    // Make canvas responsive
+    const setCanvasSize = () => {
+      const containerWidth = canvas.parentElement.clientWidth;
+      canvas.width = Math.min(containerWidth - 40, 800);
+      canvas.height = canvas.width * (500 / 800);
+    };
+    setCanvasSize();
+    window.addEventListener('resize', setCanvasSize);
+
     let animationFrameId;
 
     let bird = { x: 50, y: 250, width: 30, height: 30, gravity: 0.35, velocity: 0 }; // Lower gravity
@@ -133,6 +143,7 @@ export default function GravityShift() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('mousedown', handleInput);
       window.removeEventListener('keydown', keyHandler);
+      window.removeEventListener('resize', setCanvasSize);
     };
   }, [gameOver, isStarted]);
 

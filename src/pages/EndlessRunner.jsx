@@ -14,6 +14,15 @@ export default function EndlessRunner() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+
+    const setCanvasSize = () => {
+      const containerWidth = canvas.parentElement.clientWidth;
+      canvas.width = Math.min(containerWidth - 40, 800);
+      canvas.height = canvas.width * (500 / 800);
+    };
+    setCanvasSize();
+    window.addEventListener('resize', setCanvasSize);
+
     let animationFrameId;
 
     let player = { x: 50, y: 350, width: 40, height: 40, gravity: 0.6, jump: -12, velocity: 0, isJumping: false };
@@ -107,6 +116,7 @@ export default function EndlessRunner() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('keydown', keyHandler);
       window.removeEventListener('mousedown', handleJump);
+      window.removeEventListener('resize', setCanvasSize);
     };
   }, [gameOver, isStarted]);
 

@@ -64,13 +64,13 @@ export default function MathSprint() {
       ) : (
         <>
           <div style={{ 
-            fontSize: 48, 
+            fontSize: window.innerWidth < 768 ? 32 : 48, 
             fontWeight: 900, 
             color: '#1e293b', 
             marginBottom: 20,
             background: '#fff',
-            width: 100,
-            height: 100,
+            width: window.innerWidth < 768 ? 80 : 100,
+            height: window.innerWidth < 768 ? 80 : 100,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -79,17 +79,19 @@ export default function MathSprint() {
             boxShadow: '0 10px 20px rgba(0,0,0,0.05)'
           }}>{timeLeft}</div>
           
-          <h2 style={{ fontSize: 24, fontWeight: 700, color: '#64748b', marginBottom: 20 }}>Score: {score}</h2>
+          <h2 style={{ fontSize: window.innerWidth < 768 ? 20 : 24, fontWeight: 700, color: '#64748b', marginBottom: 20 }}>Score: {score}</h2>
           
           <div style={{ 
             background: '#fff', 
-            padding: '60px 80px', 
-            borderRadius: 48, 
+            padding: window.innerWidth < 768 ? '40px 20px' : '60px 80px', 
+            borderRadius: window.innerWidth < 768 ? 32 : 48, 
             boxShadow: '0 20px 50px rgba(0,0,0,0.05)', 
             textAlign: 'center',
-            border: '1px solid #f1f5f9'
+            border: '1px solid #f1f5f9',
+            width: '90%',
+            maxWidth: 600
           }}>
-            <h1 style={{ fontSize: 84, fontWeight: 900, marginBottom: 40, color: '#0f172a' }}>{question.text}</h1>
+            <h1 style={{ fontSize: window.innerWidth < 768 ? 48 : 84, fontWeight: 900, marginBottom: 40, color: '#0f172a' }}>{question.text}</h1>
             <form onSubmit={handleSubmit}>
               <input
                 autoFocus
@@ -98,9 +100,9 @@ export default function MathSprint() {
                 onChange={(e) => setInput(e.target.value)}
                 style={{ 
                   width: '100%', 
-                  fontSize: 40, 
-                  padding: '20px 30px', 
-                  borderRadius: 24, 
+                  fontSize: window.innerWidth < 768 ? 24 : 40, 
+                  padding: window.innerWidth < 768 ? '15px 20px' : '20px 30px', 
+                  borderRadius: window.innerWidth < 768 ? 16 : 24, 
                   border: '3px solid #f1f5f9', 
                   textAlign: 'center',
                   background: '#f8fafc',
@@ -108,8 +110,6 @@ export default function MathSprint() {
                   transition: 'border-color 0.2s',
                   color: '#1e293b'
                 }}
-                onFocus={(e) => e.target.style.borderColor = '#3b82f6'}
-                onBlur={(e) => e.target.style.borderColor = '#f1f5f9'}
               />
             </form>
           </div>

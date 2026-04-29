@@ -63,6 +63,22 @@
 }
 
 @media (max-width: 1200px) {
-  .app { flex-direction: column; height: auto; padding: 40px 20px; }
-  .centerArea { order: -1; }
+  .app { 
+    flex-direction: column; 
+    height: auto; 
+    padding: 40px 20px; 
+    gap: 40px;
+    overflow-y: auto;
+  }
+  .centerArea { 
+    order: -1; 
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app { padding: 20px 10px; }
+  .modal { padding: 40px 20px; width: 90%; }
+  .modal h1 { font-size: 28px; }
 }

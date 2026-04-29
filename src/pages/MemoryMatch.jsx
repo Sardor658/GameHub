@@ -48,20 +48,26 @@ export default function MemoryMatch() {
     <div className={styles.app} style={{ flexDirection: 'column' }}>
        <button onClick={() => navigate('/')} style={{ position: 'absolute', top: 20, left: 20, padding: '10px 20px', borderRadius: 10, border: 'none', background: '#1e293b', color: '#fff', cursor: 'pointer' }}>Back</button>
       <h1 style={{ color: '#0f172a', marginBottom: 20 }}>Yurishlar: {moves}</h1>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: cards.length > 0 ? 'repeat(auto-fit, minmax(80px, 1fr))' : 'repeat(4, 1fr)', 
+        gap: window.innerWidth < 768 ? 10 : 20,
+        width: '100%',
+        maxWidth: 600,
+        margin: '0 auto'
+      }}>
         {cards.map((card) => (
           <div
             key={card.id}
             onClick={() => handleClick(card.id)}
             style={{
-              width: 110,
-              height: 110,
+              aspectRatio: '1/1',
               background: flipped.includes(card.id) || solved.includes(card.id) ? '#fff' : 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: 44,
-              borderRadius: 24,
+              fontSize: window.innerWidth < 768 ? 32 : 44,
+              borderRadius: window.innerWidth < 768 ? 16 : 24,
               cursor: 'pointer',
               transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
               transform: flipped.includes(card.id) ? 'rotateY(180deg) scale(1.05)' : 'none',
