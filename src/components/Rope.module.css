@@ -1,0 +1,36 @@
+.ropeArea {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.centerLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #ef4444;
+  transform: translateX(-50%);
+  z-index: 20;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+.rope {
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+}
+
+.ropeVideo {
+  width: 700px;
+  transform: scale(1.02);
+}
+
+@media (max-width: 1200px) {
+  .ropeVideo { width: 100%; }
+}

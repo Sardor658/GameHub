@@ -1,0 +1,13 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #1e293b;
+  overflow-y: auto; /* Changed from hidden to allow scrolling */
+  min-height: 100vh;
+}
