@@ -42,7 +42,7 @@ export default function OddOneOut() {
 
   return (
     <div className={styles.app} style={{ flexDirection: 'column' }}>
-      <button onClick={() => navigate('/')} style={{ position: 'absolute', top: 20, left: 20, padding: '10px 20px', borderRadius: 10, border: 'none', background: '#1e293b', color: '#fff', cursor: 'pointer' }}>Back</button>
+      <button onClick={() => navigate('/')} className={styles.backBtn}>Back</button>
       <h1 style={{ color: '#0f172a', marginBottom: 20 }}>Level: {level}</h1>
       <div style={{ 
         display: 'grid', 
@@ -51,18 +51,20 @@ export default function OddOneOut() {
         background: '#fff',
         padding: 20,
         borderRadius: 20,
-        boxShadow: '0 10px 30px rgba(0,0,0,0.1)'
+        boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+        width: 'min(90vw, 500px)',
+        aspectRatio: '1/1'
       }}>
         {grid.map((color, idx) => (
           <div
             key={idx}
             onClick={() => handleClick(idx)}
             style={{
-              width: Math.min(400 / Math.sqrt(grid.length), 100),
-              height: Math.min(400 / Math.sqrt(grid.length), 100),
               background: color,
               borderRadius: 8,
-              cursor: 'pointer'
+              cursor: 'pointer',
+              width: '100%',
+              height: '100%'
             }}
           />
         ))}

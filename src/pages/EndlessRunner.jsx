@@ -65,8 +65,8 @@ export default function EndlessRunner() {
 
       // Obstacles
       if (frame % 100 === 0) spawnObstacle();
-      obstacles.forEach((obs, index) => {
-        obs.x -= 4 + currentScore / 1000; // Slower initial speed
+      obstacles = obstacles.filter(obs => {
+        obs.x -= 4 + currentScore / 1000;
         ctx.fillStyle = '#ef4444';
         ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
 
@@ -81,18 +81,17 @@ export default function EndlessRunner() {
           if (currentScore > highScore) {
             localStorage.setItem('runner-high', Math.floor(currentScore));
           }
-          return;
         }
 
-        if (obs.x + obs.width < 0) {
-          obstacles.splice(index, 1);
-        }
+        return obs.x + obs.width >= 0;
       });
 
       currentScore += 0.1;
       setScore(Math.floor(currentScore));
       frame++;
-      animationFrameId = requestAnimationFrame(draw);
+      if (!gameOver) {
+        animationFrameId = requestAnimationFrame(draw);
+      }
     };
 
     const handleJump = () => {
@@ -122,7 +121,7 @@ export default function EndlessRunner() {
 
   return (
     <div className={styles.app} style={{ flexDirection: 'column' }}>
-      <button onClick={() => navigate('/')} style={{ position: 'absolute', top: 20, left: 20, padding: '10px 20px', borderRadius: 10, border: 'none', background: '#1e293b', color: '#fff', cursor: 'pointer' }}>Back</button>
+      <button onClick={() => navigate('/')} className={styles.backBtn}>Back</button>
       <div style={{ display: 'flex', gap: 40, marginBottom: 20 }}>
         <h1 style={{ color: '#0f172a' }}>Score: {score}</h1>
         <h1 style={{ color: '#64748b' }}>High Score: {highScore}</h1>

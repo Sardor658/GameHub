@@ -3,7 +3,7 @@ import { useGame } from "../context/GameProvider";
 import Calculator from "./Calculator";
 import styles from "./TeamPanel.module.css";
 
-export default function TeamPanel({ side, color }) {
+export default function TeamPanel({ side, color, inverted }) {
   const { state, dispatch } = useGame();
   const [input, setInput] = useState("");
 
@@ -37,7 +37,11 @@ export default function TeamPanel({ side, color }) {
     if (e.key === "Enter") handleSubmit();
   };
 
-  const panelClass = `${styles.panel} ${color === 'blue' ? styles.blue : styles.red}`;
+  const panelClass = `
+    ${styles.panel} 
+    ${color === 'blue' ? styles.blue : styles.red} 
+    ${inverted ? styles.inverted : ""}
+  `.trim();
 
   return (
     <div className={panelClass}>

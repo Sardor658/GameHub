@@ -88,16 +88,16 @@ export default function GravityShift() {
       ctx.shadowBlur = 0;
 
       // Pipes
-      if (frame % 180 === 0) spawnPipe(); // Much slower spawning
-      pipes.forEach((pipe, index) => {
-        pipe.x -= 1.4; // Very slow speed
+      if (frame % 180 === 0) spawnPipe();
+      
+      pipes = pipes.filter(pipe => {
+        pipe.x -= 1.4;
         
         // Pipe Gradient
         const pGrad = ctx.createLinearGradient(pipe.x, 0, pipe.x + pipe.width, 0);
         pGrad.addColorStop(0, '#f43f5e');
         pGrad.addColorStop(1, '#e11d48');
         ctx.fillStyle = pGrad;
-        
         ctx.fillRect(pipe.x, pipe.y, pipe.width, pipe.height);
         
         // Collision
@@ -108,20 +108,23 @@ export default function GravityShift() {
           bird.y + bird.height > pipe.y
         ) {
           setGameOver(true);
-          return;
         }
 
+        // Keep pipe if it's still on screen
         if (pipe.x + pipe.width < 0) {
-          pipes.splice(index, 1);
           if (pipe.type === 'top') {
             currentScore++;
             setScore(currentScore);
           }
+          return false;
         }
+        return true;
       });
 
-      frame++;
-      animationFrameId = requestAnimationFrame(draw);
+      if (!gameOver) {
+        frame++;
+        animationFrameId = requestAnimationFrame(draw);
+      }
     };
 
     const handleInput = () => {
@@ -155,7 +158,7 @@ export default function GravityShift() {
 
   return (
     <div className={styles.app} style={{ flexDirection: 'column' }}>
-      <button onClick={() => navigate('/')} style={{ position: 'absolute', top: 20, left: 20, padding: '10px 20px', borderRadius: 10, border: 'none', background: '#1e293b', color: '#fff', cursor: 'pointer' }}>Back</button>
+      <button onClick={() => navigate('/')} className={styles.backBtn}>Back</button>
       <h1 style={{ color: '#0f172a', marginBottom: 20 }}>Score: {score}</h1>
       <canvas ref={canvasRef} width={800} height={500} style={{ border: '4px solid #1e293b', borderRadius: 20, cursor: 'pointer' }} />
       {gameOver && (

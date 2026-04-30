@@ -13,10 +13,13 @@ export default function MemoryMatch() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const shuffled = [...icons, ...icons]
-      .sort(() => Math.random() - 0.5)
-      .map((icon, index) => ({ id: index, icon }));
-    setCards(shuffled);
+    const combined = [...icons, ...icons];
+    // Fisher-Yates Shuffle
+    for (let i = combined.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [combined[i], combined[j]] = [combined[j], combined[i]];
+    }
+    setCards(combined.map((icon, index) => ({ id: index, icon })));
   }, []);
 
   const handleClick = (id) => {
@@ -45,41 +48,21 @@ export default function MemoryMatch() {
   const isFinished = solved.length === cards.length && cards.length > 0;
 
   return (
-    <div className={styles.app} style={{ flexDirection: 'column' }}>
-       <button onClick={() => navigate('/')} style={{ position: 'absolute', top: 20, left: 20, padding: '10px 20px', borderRadius: 10, border: 'none', background: '#1e293b', color: '#fff', cursor: 'pointer' }}>Back</button>
-      <h1 style={{ color: '#0f172a', marginBottom: 20 }}>Yurishlar: {moves}</h1>
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: cards.length > 0 ? 'repeat(auto-fit, minmax(80px, 1fr))' : 'repeat(4, 1fr)', 
-        gap: window.innerWidth < 768 ? 10 : 20,
-        width: '100%',
-        maxWidth: 600,
-        margin: '0 auto'
-      }}>
+    <div className={styles.app} style={{ flexDirection: 'column', padding: '20px' }}>
+       <button onClick={() => navigate('/')} className={styles.backBtn}>Back</button>
+      <h1 style={{ color: '#0f172a', marginBottom: 20, fontSize: 'clamp(24px, 5vw, 40px)' }}>Yurishlar: {moves}</h1>
+      
+      <div className={styles.memoryGrid}>
         {cards.map((card) => (
           <div
             key={card.id}
             onClick={() => handleClick(card.id)}
-            style={{
-              aspectRatio: '1/1',
-              background: flipped.includes(card.id) || solved.includes(card.id) ? '#fff' : 'linear-gradient(135deg, #1e293b 0%, #334155 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: window.innerWidth < 768 ? 32 : 44,
-              borderRadius: window.innerWidth < 768 ? 16 : 24,
-              cursor: 'pointer',
-              transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-              transform: flipped.includes(card.id) ? 'rotateY(180deg) scale(1.05)' : 'none',
-              boxShadow: flipped.includes(card.id) || solved.includes(card.id) 
-                ? '0 10px 25px rgba(0,0,0,0.1)' 
-                : '0 8px 16px rgba(0,0,0,0.2)',
-              border: solved.includes(card.id) ? '3px solid #22c55e' : '1px solid rgba(255,255,255,0.1)'
-            }}
+            className={`${styles.memoryCard} ${flipped.includes(card.id) || solved.includes(card.id) ? styles.flipped : ""} ${solved.includes(card.id) ? styles.solved : ""}`}
           >
-            {(flipped.includes(card.id) || solved.includes(card.id)) && (
-              <span style={{ animation: 'popIn 0.3s ease' }}>{card.icon}</span>
-            )}
+            <div className={styles.cardInner}>
+              <div className={styles.cardFront}>?</div>
+              <div className={styles.cardBack}>{card.icon}</div>
+            </div>
           </div>
         ))}
       </div>

@@ -99,3 +99,41 @@
 @media (max-width: 1200px) {
   .panel { width: 100%; max-width: 400px; }
 }
+
+.inverted {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 768px) {
+  .panel {
+    padding: 10px;
+    gap: 4px;
+    border-radius: 16px;
+    width: 95%;
+  }
+  .scoreBadge {
+    top: -10px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  .panel h2 {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .questionBox { 
+    padding: 8px; 
+    border-radius: 12px;
+  }
+  .questionBox h3 { font-size: 18px; }
+  .inputField { 
+    padding: 6px; 
+    font-size: 18px; 
+    border-radius: 10px;
+    margin-bottom: 2px;
+  }
+  .submitBtn { 
+    padding: 8px; 
+    font-size: 14px; 
+    border-radius: 10px;
+  }
+}
